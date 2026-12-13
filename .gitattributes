@@ -6,3 +6,4 @@
 *.css text eol=lf
 *.html text eol=lf
 *.min.js -diff
+app/interfaz/js/i18n.js linguist-detectable=false
