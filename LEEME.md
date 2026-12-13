@@ -1,4 +1,4 @@
-# Forja 3D
+# Forja 3D Lite
 
 Convierte imágenes en modelos 3D con textura (GLB) en tu PC, sin internet y sin cuentas.
 Interfaz en 7 idiomas (🌐 arriba a la derecha o Editar › Preferencias › Interfaz). English: README.md.
@@ -20,14 +20,6 @@ Necesitas el driver de tu tarjeta al día. Espacio libre recomendado: 30 GB.
 - **Varias vistas**: frente (obligatorio) + izquierda, atrás y/o derecha. Mejor detalle en lo que no se ve de frente.
   Las vistas deben tener la misma escala y estar centradas (giro de 90° entre cada una).
   Marca "Son fotos reales" solo si son fotos de cámara.
-
-## Completar vistas (para que la parte de atrás no salga inventada)
-En **Imágenes › Completar**:
-- **Espejo**: la vista de atrás es tu imagen frontal volteada. Instantáneo; ideal para árboles, rocas y objetos casi simétricos.
-- **IA**: Qwen-Image-Edit 2511 con el LoRA *Multiple-Angles* (plantilla oficial de ComfyUI) dibuja la vista de atrás
-  y, si marcas *También los lados*, izquierda y derecha. Luego se usa Pixal3D multivista.
-  La primera vez descarga unos 30 GB y pide 32 GB de RAM. Las vistas dibujadas se guardan como `vista_ia_*.png`.
-  Si los lados salen cambiados, marca *Invertir lados*.
 
 ## Color
 La textura que genera la IA es un *albedo*: le quita la luz y las sombras pintadas de tu imagen, y suele salir más saturada o con otro tono.

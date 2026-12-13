@@ -8,14 +8,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Forja 3D</title>
+<title>Forja 3D Lite</title>
 <link rel="stylesheet" href="css/estilos.css">
 <script type="module" src="libs/model-viewer.min.js"></script>
 </head>
 <body>
 <!-- barra superior (como la de Blender) -->
 <header id="top">
-  <div class="logo"><svg viewBox="0 0 24 24"><path d="M12 2 3 7v10l9 5 9-5V7z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 7l9 5 9-5M12 12v10" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>Forja 3D</div>
+  <div class="logo"><svg viewBox="0 0 24 24"><path d="M12 2 3 7v10l9 5 9-5V7z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 7l9 5 9-5M12 12v10" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>Forja 3D Lite</div>
   <nav class="menu">
     <div class="menuItem">Archivo
       <div class="desplegable">
@@ -61,13 +61,6 @@
         <div class="cuerpo">
           <div class="vistas" id="vistas"></div>
           <label class="chk" id="opFotos" hidden><input type="checkbox" id="fotosReales"> Son fotos reales (calcular cámara)</label>
-          <div class="filaProp"><span>Completar</span>
-            <div class="seg" id="completarSel"><button data-v="no" class="on">No</button><button data-v="espejo" title="Atrás = frente volteado">Espejo</button><button data-v="ia" title="Qwen-Image-Edit dibuja las vistas que faltan">IA</button></div></div>
-          <div id="opCompletarIA" hidden>
-            <label class="chk"><input type="checkbox" id="completarLados"> También los lados (izquierda y derecha)</label>
-            <label class="chk"><input type="checkbox" id="invertirLados"> Invertir lados (si salen cambiados)</label>
-          </div>
-          <p class="nota" id="notaCompletar"></p>
         </div>
       </details>
 
@@ -171,7 +164,7 @@
 </main>
 
 <footer id="estado">
-  <span id="eMotor">Motor</span><span id="eHw"></span><span id="eArgs"></span><span class="der">Forja 3D 1.5 · GPL v3</span>
+  <span id="eMotor">Motor</span><span id="eHw"></span><span id="eArgs"></span><span class="der">Forja 3D Lite 1.0 · GPL v3</span>
 </footer>
 
 <!-- ventana de preferencias (como Editar › Preferencias de Blender) -->

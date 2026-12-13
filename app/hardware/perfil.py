@@ -82,11 +82,7 @@ def recomendar(p):
     if nucleos and nucleos <= 4:
         avisos.append("Con %d núcleos el remallado, las UV y el horneado tardarán más." % nucleos)
 
-    # 4) Crear vistas con IA (Qwen-Image-Edit, ~30 GB de modelos): pide mucha RAM
-    if ram and ram < 32:
-        avisos.append("Crear vistas con IA (Qwen) usa modelos de unos 30 GB: con %g GB de RAM puede ir muy lento o fallar." % ram)
-
-    # 5) ¿El ComfyUI instalado corresponde a la tarjeta elegida?
+    # 4) ¿El ComfyUI instalado corresponde a la tarjeta elegida?
     esperado = {"nvidia": "nvidia", "amd": "amd", "intel": "intel", "ninguna": None}.get(marca)
     if p.get("gpu_serie") == "gtx10":
         esperado = "nvidia_cu126"

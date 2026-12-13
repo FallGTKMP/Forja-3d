@@ -45,13 +45,14 @@ def generar(op, imagenes):
     if hay_trabajo_activo():
         return {"error": "Ya hay un modelo generándose."}
 
-    faltan = modelos_faltantes(catalogo.modelos_para(op))
+    motor = "multivista" if op.get("modo") == "varias" else op.get("motor", "pixal3d")
+    faltan = modelos_faltantes(catalogo.modelos_de(motor, op.get("fotos_reales")))
     if faltan:
         descargar_varios(faltan)
         return {"error": "Faltan modelos; empecé a descargarlos. Vuelve a pulsar Generar cuando terminen.", "descargando": faltan}
     if "front" not in imagenes:
         return {"error": "Falta la imagen frontal."}
-    if op.get("modo") == "varias" and len(imagenes) < 2 and op.get("completar", "no") == "no":
+    if op.get("modo") == "varias" and len(imagenes) < 2:
         return {"error": "En modo varias vistas sube al menos 2 imágenes (frente + otra)."}
 
     # id = fecha_hora_azar  ->  carpeta = id_nombre   (ej. 20261213_083547_52c6_arbol)
@@ -109,12 +110,6 @@ def posproceso(t, carpeta_motor, glb):
     final = os.path.join(destino, "modelo.glb")
     shutil.copy2(os.path.join(carpeta_motor, glb), final)
     op = t["opciones"]
-
-    # vistas dibujadas por Qwen (si se pidieron): ComfyUI/output/forja3d/<id>_vista_back_00001_.png
-    for f in sorted(os.listdir(carpeta_motor)):
-        if f.startswith(t["id"] + "_vista_") and f.endswith(".png"):
-            vista = f[len(t["id"] + "_vista_"):].split("_")[0]
-            shutil.copy2(os.path.join(carpeta_motor, f), os.path.join(destino, "vista_ia_%s.png" % vista))
 
     # a) color y material (postproceso/color.py)
     fuerza = float(op.get("fuerza_color", 0.7)) if op.get("igualar_color", True) else 0.0

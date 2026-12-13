@@ -144,8 +144,7 @@ class Manejador(BaseHTTPRequestHandler):
             return self.responder({"ok": True})
 
         if p == "/api/descargar":
-            m = datos.get("motor", "pixal3d")
-            lista = modelos_faltantes(catalogo.MOTORES["vistas_ia"] if m == "vistas_ia" else catalogo.modelos_de(m, True))
+            lista = modelos_faltantes(catalogo.modelos_de(datos.get("motor", "pixal3d"), True))
             descargar_varios(lista)
             return self.responder({"ok": True, "modelos": lista})
 

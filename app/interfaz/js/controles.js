@@ -17,18 +17,6 @@ seg("#modoSel", v => { st.modo = v; pintarVistas(); });
 seg("#motorSel", v => st.motor = v);
 seg("#calidad", v => { st.calidad = v; notaCalidad(); });
 seg("#topo", v => st.topo = v);
-seg("#completarSel", v => { st.completar = v; notaCompletar(); sondear(true); });
-
-// Explica qué hará "Completar" (las vistas que faltan: atrás y, si quieres, los lados)
-function notaCompletar() {
-  $("#opCompletarIA").hidden = st.completar !== "ia";
-  $("#opMotor").hidden = st.modo === "varias" || st.completar !== "no";     // al completar se usa Pixal3D multivista
-  $("#notaCompletar").textContent = {
-    no: "",
-    espejo: "La vista de atrás será tu imagen frontal volteada. Ideal para árboles, rocas y objetos casi simétricos.",
-    ia: "Qwen-Image-Edit dibuja las vistas que faltan desde tu imagen frontal. La primera vez descarga unos 30 GB y necesita 32 GB de RAM.",
-  }[st.completar];
-}
 
 function notaCalidad() {
   const recomendada = st.rec && st.rec.calidad_rec === st.calidad;

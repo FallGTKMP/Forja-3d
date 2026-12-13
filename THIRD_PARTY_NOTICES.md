@@ -11,5 +11,3 @@
 Forja 3D does not include any model weights. They are downloaded from Hugging Face on the user's PC.
 Forja 3D no incluye pesos de modelos: se descargan de Hugging Face en el PC del usuario.
 
-**Full edition only / Solo edición completa** (optional "Complete views: AI"):
-Qwen-Image-Edit 2511 (Qwen, Apache 2.0), Multiple-Angles LoRA (fal, Apache 2.0), Lightning 4-step LoRA (lightx2v) — downloaded at first use, not included.

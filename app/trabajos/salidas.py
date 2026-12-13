@@ -5,7 +5,6 @@ Cada modelo tiene su carpeta en salidas/:
 
     salidas/20261213_083547_52c6_arbol/
         entrada_front.png         imagen(es) que subiste
-        vista_ia_back.png         vistas que dibujó Qwen (si usaste "Crear con IA")
         modelo.glb                resultado final (con ajuste de color)
         modelo_sin_ajuste.glb     tal cual salió del motor
         ajustes.json              opciones usadas y tiempo
@@ -35,7 +34,6 @@ def listar_salidas():
             "carpeta": c,
             "mb": round(os.path.getsize(glb) / 1e6, 1),
             "vistas": [f[8:-4] for f in os.listdir(p) if f.startswith("entrada_")],   # entrada_front.png -> front
-            "vistas_ia": [f[9:-4] for f in os.listdir(p) if f.startswith("vista_ia_")],  # vista_ia_back.png -> back
             "sin_ajuste": os.path.isfile(os.path.join(p, "modelo_sin_ajuste.glb")),
             "segundos": info.get("segundos"),
             "opciones": info.get("opciones", {}),

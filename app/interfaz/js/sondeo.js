@@ -83,18 +83,12 @@ function pintarDescargas(e) {
     ds.insertAdjacentHTML("beforeend", `<div class="desc"><b>${n}</b><br>${d.estado} ${d.total ? MB(d.hecho) + " / " + MB(d.total) + " MB" : ""}` +
       `<div class="barra"><div style="width:${pr}%"></div></div></div>`);
   }
-  // ¿faltan modelos para lo que está elegido ahora? (un botón por grupo)
-  const grupos = [st.modo === "varias" || st.completar !== "no" ? "multivista" : st.motor];
-  if (st.completar === "ia") grupos.push("vistas_ia");
-  for (const clave of grupos) {
-    const faltan = (e.faltan[clave] || []).filter(x => !(e.descargas[x] && e.descargas[x].estado !== "error"));
-    if (!faltan.length || e.motor !== "listo") continue;
-    const div = document.createElement("div");
-    div.className = "desc";
-    div.innerHTML = (clave === "vistas_ia" ? `Faltan ${faltan.length} modelo(s) de Qwen para crear vistas.` : `Faltan ${faltan.length} modelo(s) para este modo.`) +
-      `<br><button class="btn" style="margin-top:6px">Descargar ahora</button>`;
-    div.querySelector("button").onclick = () => api.post("/api/descargar", {motor: clave}).then(() => sondear(true));
-    ds.appendChild(div);
+  const clave = st.modo === "varias" ? "multivista" : st.motor;
+  const faltan = (e.faltan[clave] || []).filter(x => !(e.descargas[x] && e.descargas[x].estado !== "error"));
+  if (faltan.length && e.motor === "listo") {
+    ds.insertAdjacentHTML("beforeend", `<div class="desc">Faltan ${faltan.length} modelo(s) para este modo.<br>` +
+      `<button class="btn" id="bajarYa" style="margin-top:6px">Descargar ahora</button></div>`);
+    $("#bajarYa").onclick = () => api.post("/api/descargar", {motor: clave}).then(() => sondear(true));
   }
 }
 

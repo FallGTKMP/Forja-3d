@@ -13,7 +13,6 @@ const st = {
   motor: "pixal3d",       // "pixal3d" | "trellis2"
   calidad: "equilibrada",
   topo: "quad",           // topología de la versión reducida: "quad" | "tri"
-  completar: "no",        // vistas que faltan: "no" | "espejo" | "ia"
   imgs: {},               // vista -> {blob, url}   (las imágenes que subiste)
   alfa: {},               // vista -> true si el PNG trae transparencia
   actual: null,           // carpeta del modelo que se ve en el visor

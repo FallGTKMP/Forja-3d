@@ -5,8 +5,8 @@
 // Dibuja las casillas: 1 en modo "una", 4 en modo "varias"
 function pintarVistas() {
   const varias = st.modo === "varias";
+  $("#opMotor").hidden = varias;
   $("#opFotos").hidden = !varias;
-  notaCompletar();
   $("#notaModo").textContent = varias
     ? "Frente + 1 a 3 vistas más, misma escala y centradas, giradas 90°. Más fiel por detrás."
     : "Una imagen de frente. La IA imagina lo que no se ve.";

@@ -1,15 +1,6 @@
-# Changelog — Forja 3D (full / completa)
+# Changelog — Forja 3D Lite
 
-## 1.5.0
-- Complete missing views: Mirror and AI (Qwen-Image-Edit 2511 + Multiple-Angles LoRA). / Completar vistas: Espejo e IA.
-## 1.4.0
-- Code split into folders and commented for study. / Código dividido en carpetas y comentado.
-- Path traversal protection in the local server. / Protección de rutas en el servidor local.
-## 1.3.0
-- Interface in 7 languages. / Interfaz en 7 idiomas.
-## 1.2.0
-- Blender: `.blend` and reduced version (quads with QuadriFlow or triangles). / `.blend` y versión reducida.
-## 1.1.0
-- Blender-style interface, hardware preferences, color matching. / Interfaz estilo Blender, preferencias de hardware, igualar colores.
 ## 1.0.0
-- First version: 1 image or multiple views with TRELLIS.2 / Pixal3D. / Primera versión.
+- First Lite release, based on Forja 3D 1.4 without AI view completion (no Qwen: ~30 GB less, runs on 8–12 GB GPUs).
+- Primera versión Lite, basada en Forja 3D 1.4 sin completar vistas con IA (sin Qwen: unos 30 GB menos, funciona con 8–12 GB).
+- Image to 3D with Pixal3D / TRELLIS.2, multiple views, color matching, Blender `.blend` and reduced quads/tris version, hardware preferences, 7 languages.

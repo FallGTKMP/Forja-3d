@@ -1,5 +1,5 @@
 """
-FORJA 3D - PUNTO DE ENTRADA
+FORJA 3D LITE - PUNTO DE ENTRADA
 ===========================
 Esto es lo que ejecuta ABRIR.bat:
 
@@ -43,7 +43,7 @@ def main():
 
     servidor = ThreadingHTTPServer(("127.0.0.1", rutas.PUERTO_APP), Manejador)   # 3
     url = "http://127.0.0.1:%d" % rutas.PUERTO_APP
-    print("Forja 3D abierta en", url)
+    print("Forja 3D Lite abierta en", url)
     print("No cierres esta ventana mientras uses la app.")
     if "--sin-navegador" not in sys.argv:
         threading.Timer(1.0, lambda: webbrowser.open(url)).start()    # 4

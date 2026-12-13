@@ -4,15 +4,13 @@
 $("#generar").onclick = async () => {
   aviso("");
   if (!st.imgs.front) return aviso("Falta la imagen frontal.");
-  if (st.modo === "varias" && Object.keys(st.imgs).length < 2 && st.completar === "no")
-    return aviso("Sube al menos 2 vistas (frente + otra).");
+  if (st.modo === "varias" && Object.keys(st.imgs).length < 2) return aviso("Sube al menos 2 vistas (frente + otra).");
 
   // Estas opciones llegan al servidor y de ahí a motor/flujos.py (construir)
   const op = {
     modo: st.modo, motor: st.motor, calidad: st.calidad,
     caras: +$("#caras").value, semilla: +$("#semilla").value || 0, nombre: $("#nombre").value,
     alpha: {}, fotos_reales: $("#fotosReales").checked, fov: 20,
-    completar: st.completar, completar_lados: $("#completarLados").checked, invertir_lados: $("#invertirLados").checked,
     igualar_color: $("#igualar").checked, fuerza_color: $("#fuerza").value / 100, mate: $("#mate").checked,
     ...(st.hayBlender ? opExportar() : {}),
   };

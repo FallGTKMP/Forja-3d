@@ -56,14 +56,9 @@ function htmlInformacion(m) {
   const fila = (k, v) => v === undefined || v === "" ? "" : `<tr><td>${k}</td><td>${v}</td></tr>`;
   let h = "<table>" +
     fila("Nombre", nombreDe(m.carpeta)) + fila("Fecha", fecha(m.carpeta)) +
-    fila("Modo", o.modo === "varias" ? "Varias vistas" : !o.modo ? "" :
-         o.completar === "ia" ? "1 imagen + vistas IA" : o.completar === "espejo" ? "1 imagen + espejo" : "1 imagen") +
-    fila("Motor", o.modo === "varias" || (o.completar && o.completar !== "no") ? "Pixal3D multivista"
-         : o.motor === "trellis2" ? "TRELLIS.2" : o.motor ? "Pixal3D" : "") +
+    fila("Modo", o.modo === "varias" ? "Varias vistas" : o.modo ? "1 imagen" : "") +
+    fila("Motor", o.modo === "varias" ? "Pixal3D multivista" : o.motor === "trellis2" ? "TRELLIS.2" : o.motor ? "Pixal3D" : "") +
     fila("Vistas", m.vistas.map(v => NOMBRES_VISTA[v] || v).join(", ")) +
-    fila("Vistas IA", (m.vistas_ia || []).map(v =>
-      `<a href="/salidas/${encodeURIComponent(m.carpeta)}/vista_ia_${v}.png" target="_blank" title="${NOMBRES_VISTA[v] || v}">` +
-      `<img class="miniVista" src="/salidas/${encodeURIComponent(m.carpeta)}/vista_ia_${v}.png"></a>`).join("")) +
     fila("Calidad", o.calidad) +
     fila("Caras", o.caras ? (+o.caras).toLocaleString("es") : "") +
     fila("Semilla", o.semilla) +
