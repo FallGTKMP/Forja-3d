@@ -68,7 +68,7 @@ def recomendar(p):
         if marca == "amd":
             avisos.append("AMD funciona con ROCm en Windows (mejor en RX 7000/9000). Es más nuevo que NVIDIA y puede fallar.")
         if marca == "intel":
-            avisos.append("Intel Arc funciona con XPU. Es experimental: si falla, avísame con el registro del motor.")
+            avisos.append("Intel Arc funciona con XPU (experimental). Si falla, el detalle queda en datos\\motor.log.")
         if marca == "nvidia" and p.get("gpu_serie") == "gtx10":
             avisos.append("Las GTX 10 usan el paquete antiguo (CUDA 12.6) y no tienen núcleos para int8: irá lento.")
 

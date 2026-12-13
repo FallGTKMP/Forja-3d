@@ -89,7 +89,7 @@ def ejecutar_blender(t, carpeta, op):
                                 stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8",
                                 errors="replace", creationflags=SIN_VENTANA)
     except Exception as e:
-        t["blender_error"] = "No pude abrir Blender: %s" % e
+        t["blender_error"] = "No se pudo abrir Blender: %s" % e
         return False
 
     procesos_blender[t["id"]] = proc

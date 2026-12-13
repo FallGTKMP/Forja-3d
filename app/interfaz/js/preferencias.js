@@ -122,7 +122,7 @@ $("#detectar").onclick = async () => {
 $("#buscarBlender").onclick = async () => {
   const r = await api.get("/api/buscar_blender");
   $("#filaHallados").hidden = false;
-  $("#hallados").innerHTML = r.rutas.length ? r.rutas.map(x => `<option>${x}</option>`).join("") : "<option value=''>No encontré Blender</option>";
+  $("#hallados").innerHTML = r.rutas.length ? r.rutas.map(x => `<option>${x}</option>`).join("") : "<option value=''>Blender no encontrado</option>";
   if (r.rutas.length) $("#rutaBlender").value = r.rutas[0];
 };
 $("#hallados").onchange = () => $("#rutaBlender").value = $("#hallados").value;

@@ -137,7 +137,7 @@ class Manejador(BaseHTTPRequestHandler):
             if hay_trabajo_activo():
                 return self.responder({"error": "Espera a que termine el trabajo actual."})
             if not blender_exe():
-                return self.responder({"error": "No encuentro Blender. Indica su ruta en Editar › Preferencias."})
+                return self.responder({"error": "Blender no encontrado. Indica su ruta en Editar › Preferencias."})
             if not c or not os.path.isfile(os.path.join(rutas.SALIDAS, c, "modelo.glb")):
                 return self.responder({"error": "No existe ese modelo."})
             trabajo_blender(c, datos)
