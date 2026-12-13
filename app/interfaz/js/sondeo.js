@@ -49,7 +49,7 @@ function pintarMotor(e) {
 function pintarBlender(e) {
   st.hayBlender = !!e.blender;
   $("#notaBlender").textContent = e.blender ? "Blender: " + e.blender
-    : "No encuentro Blender: indícalo en Editar › Preferencias para crear .blend y versiones reducidas.";
+    : "Blender no encontrado: indica su ruta en Editar › Preferencias para crear .blend y versiones reducidas.";
   ["#blend", "#reducir"].forEach(s => $(s).disabled = !e.blender);
 }
 

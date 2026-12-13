@@ -48,7 +48,7 @@ def generar(op, imagenes):
     faltan = modelos_faltantes(catalogo.modelos_para(op))
     if faltan:
         descargar_varios(faltan)
-        return {"error": "Faltan modelos; empecé a descargarlos. Vuelve a pulsar Generar cuando terminen.", "descargando": faltan}
+        return {"error": "Faltan modelos; la descarga ha comenzado. Pulsa Generar cuando termine.", "descargando": faltan}
     if "front" not in imagenes:
         return {"error": "Falta la imagen frontal."}
     if op.get("modo") == "varias" and len(imagenes) < 2 and op.get("completar", "no") == "no":
@@ -96,7 +96,7 @@ def terminar_trabajo(t):
         if os.path.isdir(carpeta) else []
     if not glbs:
         t["estado"] = "error"
-        t["error"] = "El motor terminó pero no encontré el GLB."
+        t["error"] = "El motor terminó, pero no se encontró el GLB."
         return
     # el posproceso puede tardar minutos (Blender): se hace en otro hilo para no bloquear el WebSocket
     threading.Thread(target=posproceso, args=(t, carpeta, glbs[-1]), daemon=True).start()
