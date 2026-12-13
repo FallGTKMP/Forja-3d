@@ -1,0 +1,8 @@
+# Lo que cada usuario descarga o genera (no se sube)
+motor/
+salidas/
+datos/
+__pycache__/
+*.pyc
+*.part
+*.7z

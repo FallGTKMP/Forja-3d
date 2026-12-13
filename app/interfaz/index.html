@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<!--
+  Forja 3D - interfaz (estilo Blender).
+  Estructura: barra superior | Propiedades (izq) | Visor 3D (centro) | Esquema + Información (der) | barra de estado
+  y la ventana de Preferencias. Los textos están en español; js/i18n.js los traduce al vuelo.
+-->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forja 3D</title>
+<link rel="stylesheet" href="css/estilos.css">
+<script type="module" src="libs/model-viewer.min.js"></script>
+</head>
+<body>
+<!-- barra superior (como la de Blender) -->
+<header id="top">
+  <div class="logo"><svg viewBox="0 0 24 24"><path d="M12 2 3 7v10l9 5 9-5V7z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 7l9 5 9-5M12 12v10" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>Forja 3D</div>
+  <nav class="menu">
+    <div class="menuItem">Archivo
+      <div class="desplegable">
+        <button data-acc="abrirSalidas">Abrir carpeta de salidas</button>
+        <button data-acc="nuevo">Nuevo (limpiar imágenes)</button>
+      </div>
+    </div>
+    <div class="menuItem">Editar
+      <div class="desplegable">
+        <button data-acc="prefs">Preferencias… <kbd>Ctrl ,</kbd></button>
+      </div>
+    </div>
+    <div class="menuItem">Ayuda
+      <div class="desplegable">
+        <button data-acc="acerca">Acerca de Forja 3D</button>
+      </div>
+    </div>
+  </nav>
+  <div class="espacios"><span class="activo">Generar</span><span data-acc="prefs">Preferencias</span></div>
+  <label class="idiomaTop" title="Idioma">🌐 <select class="selIdioma"></select></label>
+  <div id="motor" class="pildora">Motor: iniciando…</div>
+</header>
+
+<main>
+  <!-- editor de propiedades -->
+  <aside id="props" class="area">
+    <div class="areaCab"><span class="ico">⚙</span> Propiedades</div>
+    <div class="scroll">
+      <details open class="pnl"><summary>Modo</summary>
+        <div class="cuerpo">
+          <div class="seg ancho" id="modoSel">
+            <button data-v="una" class="on">1 imagen</button>
+            <button data-v="varias">Varias vistas</button>
+          </div>
+          <p class="nota" id="notaModo"></p>
+          <div id="opMotor" class="filaProp"><span>Motor</span>
+            <div class="seg" id="motorSel"><button data-v="pixal3d" class="on" title="Más fiel a la imagen">Pixal3D</button><button data-v="trellis2" title="Original de Microsoft">TRELLIS.2</button></div>
+          </div>
+        </div>
+      </details>
+
+      <details open class="pnl"><summary>Imágenes</summary>
+        <div class="cuerpo">
+          <div class="vistas" id="vistas"></div>
+          <label class="chk" id="opFotos" hidden><input type="checkbox" id="fotosReales"> Son fotos reales (calcular cámara)</label>
+          <div class="filaProp"><span>Completar</span>
+            <div class="seg" id="completarSel"><button data-v="no" class="on">No</button><button data-v="espejo" title="Atrás = frente volteado">Espejo</button><button data-v="ia" title="Qwen-Image-Edit dibuja las vistas que faltan">IA</button></div></div>
+          <div id="opCompletarIA" hidden>
+            <label class="chk"><input type="checkbox" id="completarLados"> También los lados (izquierda y derecha)</label>
+            <label class="chk"><input type="checkbox" id="invertirLados"> Invertir lados (si salen cambiados)</label>
+          </div>
+          <p class="nota" id="notaCompletar"></p>
+        </div>
+      </details>
+
+      <details open class="pnl"><summary>Calidad</summary>
+        <div class="cuerpo">
+          <div class="seg ancho" id="calidad">
+            <button data-v="rapida">Rápida</button><button data-v="equilibrada" class="on">Equilibrada</button><button data-v="maxima">Máxima</button>
+          </div>
+          <p class="nota" id="notaCalidad"></p>
+          <div class="filaProp"><span>Caras</span>
+            <select id="caras">
+              <option value="20000">20 mil · móvil</option>
+              <option value="50000" selected>50 mil · juego PC</option>
+              <option value="150000">150 mil · render</option>
+              <option value="400000">400 mil · detalle</option>
+              <option value="700000">700 mil · impresión 3D</option>
+            </select></div>
+          <div class="filaProp"><span>Semilla</span><div class="unido"><input type="number" id="semilla" value="42" min="0"><button id="azar" title="Al azar">⚄</button></div></div>
+        </div>
+      </details>
+
+      <details open class="pnl"><summary>Color y material</summary>
+        <div class="cuerpo">
+          <label class="chk"><input type="checkbox" id="igualar" checked> Igualar colores a la imagen</label>
+          <div class="filaProp"><span>Fuerza</span><div class="slider"><input type="range" id="fuerza" min="10" max="100" value="70"><b id="fuerzaV">70%</b></div></div>
+          <label class="chk"><input type="checkbox" id="mate" checked> Material mate (sin metal)</label>
+          <p class="nota">El metal refleja el entorno y tiñe el color. Para arte estilizado déjalo activado.</p>
+        </div>
+      </details>
+
+      <details open class="pnl"><summary>Exportar</summary>
+        <div class="cuerpo">
+          <label class="chk"><input type="checkbox" id="blend" checked> Archivo .blend</label>
+          <label class="chk"><input type="checkbox" id="reducir"> Versión reducida (low poly)</label>
+          <div id="opReducir">
+            <div class="filaProp"><span>Caras</span><select id="carasRed">
+              <option value="500">500</option><option value="1000">1.000</option><option value="2000">2.000</option>
+              <option value="5000" selected>5.000</option><option value="10000">10.000</option><option value="20000">20.000</option></select></div>
+            <div class="filaProp"><span>Topología</span><div class="seg" id="topo"><button data-v="tri">Triángulos</button><button data-v="quad" class="on">Cuadriláteros</button></div></div>
+            <div class="filaProp"><span>Textura</span><select id="texRed"><option value="1024">1K</option><option value="2048" selected>2K</option><option value="4096">4K</option></select></div>
+            <p class="nota">Cuadriláteros: QuadriFlow de Blender. El color y el relieve se hornean del modelo original. El GLB siempre guarda triángulos; los cuadriláteros se conservan en el .blend y el .fbx.</p>
+          </div>
+          <p class="nota" id="notaBlender"></p>
+        </div>
+      </details>
+
+      <details open class="pnl"><summary>Salida</summary>
+        <div class="cuerpo">
+          <div class="filaProp"><span>Nombre</span><input type="text" id="nombre" placeholder="arbol_cerezo" maxlength="40"></div>
+        </div>
+      </details>
+    </div>
+    <div class="pie">
+      <button id="generar" class="op">Generar modelo 3D</button>
+      <button id="cancelar" class="btn" hidden>Cancelar</button>
+      <div id="progreso" hidden>
+        <div class="barra"><div id="barra"></div><span id="etapa"></span></div>
+        <div class="nota" id="tiempo"></div>
+      </div>
+      <div id="aviso" class="aviso" hidden></div>
+    </div>
+  </aside>
+
+  <!-- visor 3D -->
+  <section id="vista3d" class="area">
+    <div class="areaCab">
+      <span class="ico">◩</span> Visor 3D
+      <div class="herr">
+        <label>Tono <select id="tono"><option value="neutral">Neutral</option><option value="agx">AgX</option><option value="aces">ACES</option></select></label>
+        <label>Exposición <input type="range" id="expo" min="0.3" max="2" step="0.05" value="1"></label>
+        <button class="btn mini" id="btnLuz" title="Luz de estudio / plana">☀</button>
+        <button class="btn mini" id="btnRotar" title="Girar solo">⟳</button>
+        <label id="verLbl" hidden>Ver <select id="ver"></select></label>
+      </div>
+    </div>
+    <div class="lienzo">
+      <model-viewer id="visor" camera-controls shadow-intensity="0.8" exposure="1" tone-mapping="neutral" environment-image="neutral"
+                    interaction-prompt="none"></model-viewer>
+      <div class="hud" id="hud">Perspectiva usuario<br><span id="hudNombre">(sin modelo)</span></div>
+      <div id="vacio" class="vacio">Genera o elige un modelo de la lista</div>
+      <div class="acciones" id="acciones" hidden>
+        <a class="btn" id="btnBajar" download>Descargar GLB</a>
+        <button class="btn" id="btnCarpeta">Abrir carpeta</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- outliner -->
+  <aside id="outliner" class="area">
+    <div class="areaCab"><span class="ico">☰</span> Esquema</div>
+    <div class="scroll">
+      <div id="descargas"></div>
+      <div class="arbol">
+        <div class="col">▾ <span class="icoCol">▣</span> Colección «salidas»</div>
+        <div id="galeria"></div>
+      </div>
+    </div>
+    <div class="areaCab sub"><span class="ico">ℹ</span> Información</div>
+    <div class="scroll info" id="info"><p class="nota">Elige un modelo.</p></div>
+  </aside>
+</main>
+
+<footer id="estado">
+  <span id="eMotor">Motor</span><span id="eHw"></span><span id="eArgs"></span><span class="der">Forja 3D 1.5 · GPL v3</span>
+</footer>
+
+<!-- ventana de preferencias (como Editar › Preferencias de Blender) -->
+<div id="prefs" class="modal" hidden>
+  <div class="ventana">
+    <div class="vCab">Preferencias de Forja 3D <button class="cerrar" data-acc="cerrarPrefs">✕</button></div>
+    <div class="vCuerpo">
+      <nav class="cats">
+        <button class="on" data-cat="sistema">Sistema</button>
+        <button data-cat="interfaz">Interfaz</button>
+        <button data-cat="motor">Motor</button>
+        <button data-cat="acerca">Acerca de</button>
+      </nav>
+      <div class="contenido">
+        <section data-cat="sistema">
+          <div class="filaBotones"><button class="btn" id="detectar">🔍 Detectar mi hardware</button><span class="nota" id="detNota"></span></div>
+
+          <details open class="pnl"><summary>Tarjeta gráfica</summary><div class="cuerpo">
+            <div class="filaProp"><span>Marca</span><select id="gpuMarca">
+              <option value="nvidia">NVIDIA (GeForce / RTX)</option><option value="amd">AMD (Radeon)</option>
+              <option value="intel">Intel (Arc)</option><option value="ninguna">Sin tarjeta dedicada</option></select></div>
+            <div class="filaProp" id="filaGpu"><span>Modelo</span><select id="gpuModelo"></select></div>
+            <div class="filaProp" id="filaVram"><span>VRAM</span><div class="unido"><input type="number" id="vram" min="0" max="192" step="1"><i>GB</i></div></div>
+          </div></details>
+
+          <details open class="pnl"><summary>Procesador</summary><div class="cuerpo">
+            <div class="filaProp"><span>Marca</span><select id="cpuMarca"><option value="intel">Intel</option><option value="amd">AMD</option></select></div>
+            <div class="filaProp"><span>Serie</span><select id="cpuSerie"></select></div>
+            <div class="filaProp"><span>Núcleos</span><input type="number" id="nucleos" min="1" max="128" value="8"></div>
+            <p class="nota" id="cpuNombre"></p>
+          </div></details>
+
+          <details open class="pnl"><summary>Blender</summary><div class="cuerpo">
+            <div class="filaProp"><span>blender.exe</span><div class="unido"><input type="text" id="rutaBlender" placeholder="C:\Program Files\Blender Foundation\Blender 4.2\blender.exe"><button id="buscarBlender">Buscar</button></div></div>
+            <div class="filaProp" id="filaHallados" hidden><span>Encontrados</span><select id="hallados"></select></div>
+            <p class="nota">Se usa para crear el .blend y la versión reducida. Vacío = el más nuevo que encuentre.</p>
+          </div></details>
+
+          <details open class="pnl"><summary>Memoria RAM</summary><div class="cuerpo">
+            <div class="filaProp"><span>Total</span><select id="ram">
+              <option>8</option><option>16</option><option>24</option><option selected>32</option><option>48</option><option>64</option><option>96</option><option>128</option></select></div>
+          </div></details>
+
+          <details open class="pnl"><summary>Recomendación</summary><div class="cuerpo" id="recom"></div></details>
+          <div class="filaBotones der"><button class="op" id="guardarPerfil">Guardar preferencias</button></div>
+        </section>
+
+        <section data-cat="interfaz" hidden>
+          <details open class="pnl"><summary>Idioma</summary><div class="cuerpo">
+            <div class="filaProp"><span>Idioma</span><select class="selIdioma"></select></div>
+          </div></details>
+        </section>
+
+        <section data-cat="motor" hidden>
+          <details open class="pnl"><summary>Motor 3D (ComfyUI)</summary><div class="cuerpo" id="infoMotor"></div></details>
+          <p class="nota">El motor se reinicia solo cuando cambias el hardware y eso cambia sus opciones de memoria.</p>
+        </section>
+
+        <section data-cat="acerca" hidden>
+          <details open class="pnl"><summary>Forja 3D</summary><div class="cuerpo">
+            <p>Imagen a modelo 3D en tu propio PC, sin internet ni cuentas.</p>
+            <p class="nota">Modelos: TRELLIS.2 (Microsoft, MIT) y Pixal3D (Tencent ARC). Motor: ComfyUI (GPL v3). Visor: model-viewer (Google, Apache 2.0). Forja 3D: GNU GPL v3.</p>
+            <p class="nota">Interfaz inspirada en Blender; no es un producto de la Blender Foundation.</p>
+          </div></details>
+        </section>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- El orden importa: cada archivo usa lo que declararon los anteriores -->
+<script src="js/i18n.js"></script>          <!-- idiomas (traduce todo lo que aparece en pantalla) -->
+<script src="js/hardware.js"></script>      <!-- catálogo de tarjetas y procesadores -->
+<script src="js/util.js"></script>          <!-- $, aviso, api... -->
+<script src="js/estado.js"></script>        <!-- st: lo que recuerda la interfaz -->
+<script src="js/controles.js"></script>     <!-- botones, menús y atajos -->
+<script src="js/imagenes.js"></script>      <!-- casillas de imágenes -->
+<script src="js/generar.js"></script>       <!-- botón Generar -->
+<script src="js/visor.js"></script>         <!-- visor 3D e Información -->
+<script src="js/galeria.js"></script>       <!-- Esquema (lista de modelos) -->
+<script src="js/preferencias.js"></script>  <!-- Editar › Preferencias -->
+<script src="js/sondeo.js"></script>        <!-- pregunta el estado cada 1-2 s -->
+<script src="js/inicio.js"></script>        <!-- arranque -->
+</body>
+</html>

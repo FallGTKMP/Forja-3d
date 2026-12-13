@@ -1,0 +1,8 @@
+# Los .bat de Windows necesitan fin de línea CRLF o fallan
+*.bat text eol=crlf
+*.md  text eol=lf
+*.py  text eol=lf
+*.js  text eol=lf
+*.css text eol=lf
+*.html text eol=lf
+*.min.js -diff
